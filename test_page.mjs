@@ -118,12 +118,18 @@ const snap = async (page, sel, name) => { if (shots) await page.locator(sel).scr
   await snap(page, "#budget-section", "budget-close.png");
   await page.selectOption("#band", "all");
   rec(/needs 215 for the same share/.test(await page.textContent("#budget-read")), "on all pairs it says a fixed budget needs 215");
+  // clicking a cell starts a smooth scroll up to the replay; let it finish, then bring the chart back before pointing at it
+  await page.waitForTimeout(900);
+  await page.locator("#budget").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
   const bud = await page.locator("#budget").boundingBox();
-  await page.mouse.move(bud.x + bud.width - 16, bud.y + 60);
+  const lastFixed = await page.evaluate(() => { const c = document.getElementById("budget"); return { w: c.clientWidth, h: c.clientHeight }; });
+  await page.mouse.move(bud.x + lastFixed.w - 14, bud.y + 22 + (1 - 0.906) * (lastFixed.h - 50 - 22));   // the fixed-budget mark at 400
   rec(/^Fixed budget of 400/.test(await page.textContent("#budget-read")), "hovering a mark reads its numbers", await page.textContent("#budget-read"));
   await snap(page, "#budget-section", "budget-all.png");
 
   await page.locator("#crowd").scrollIntoViewIfNeeded();
+  await page.waitForTimeout(300);
   const crowd = await page.locator("#crowd").boundingBox();
   const hit = await page.evaluate(() => { const c = document.getElementById("crowd"); return c.clientWidth; });
   await page.mouse.move(crowd.x + crowd.width * 0.5, crowd.y + 110);
