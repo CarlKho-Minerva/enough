@@ -1,0 +1,102 @@
+{
+ "fair": {
+  "all": {
+   "adaptive_ok": 0.8739,
+   "adaptive_cost": 91.3,
+   "fixed_n_for_same_ok": 215.0,
+   "fixed_ok_at_same_cost": 0.8108
+  },
+  "under_1": {
+   "adaptive_ok": 0.7971,
+   "adaptive_cost": 140.0,
+   "fixed_n_for_same_ok": 215.0,
+   "fixed_ok_at_same_cost": 0.7507
+  },
+  "under_05": {
+   "adaptive_ok": 0.6263,
+   "adaptive_cost": 229.0,
+   "fixed_n_for_same_ok": 215.0,
+   "fixed_ok_at_same_cost": 0.6369
+  },
+  "under_025": {
+   "adaptive_ok": 0.301,
+   "adaptive_cost": 333.5,
+   "fixed_n_for_same_ok": 197.0,
+   "fixed_ok_at_same_cost": 0.4216
+  }
+ },
+ "once_each": true,
+ "unres_median": 30.0,
+ "unres_max": 46,
+ "unres_mid_median": 38.0,
+ "unres_top20_median": 16.0,
+ "sd_mid": 0.99,
+ "sd_top20": 0.83,
+ "share_n80_le_8": 0.2515,
+ "share_n80_le_24": 0.5031,
+ "lean_over_half": 68,
+ "listeners_like_chance": 3,
+ "listeners_low_agreement": 7,
+ "paired_ratio_median": 0.8176,
+ "n80_paired_median": 18.9,
+ "paired_over_budget_share": 0.1337,
+ "ratings": 56848,
+ "voices": 187,
+ "listeners": 304,
+ "clips": 7106,
+ "ratings_per_voice_min": 304,
+ "ratings_per_voice_median": 304,
+ "ratings_per_listener_median": 187,
+ "mos_min": 1.29,
+ "mos_max": 4.47,
+ "sd_one_rating": 0.928,
+ "sd_one_rating_lean_corrected": 0.857,
+ "lean_gain_share": 0.1456,
+ "lean_p05": -0.69,
+ "lean_p95": 0.7,
+ "lean_min": -1.481,
+ "lean_max": 1.285,
+ "agree_median": 0.74,
+ "agree_min": -0.04,
+ "listeners_agree_under_04": 10,
+ "pairs": 17391,
+ "n80_median": 23.7,
+ "pairs_n80_over_budget_share": 0.152,
+ "top20_n80_median": 371.0,
+ "null_false_alarm_adaptive": 0.0431,
+ "null_false_alarm_fixed": 0.0526,
+ "null_false_alarm_peeking": 0.4765,
+ "never_stopped_share": 0.1249,
+ "median_stop_all_pairs": 26.0,
+ "match": {
+  "all_90": {
+   "fixed_n": 400,
+   "adaptive_cost": null,
+   "target": 0.9
+  },
+  "all_95": {
+   "fixed_n": null,
+   "adaptive_cost": null,
+   "target": 0.95
+  },
+  "under_1_80": {
+   "fixed_n": 256,
+   "adaptive_cost": null,
+   "target": 0.8
+  },
+  "under_05_50": {
+   "fixed_n": 128,
+   "adaptive_cost": 170.4,
+   "target": 0.5
+  }
+ },
+ "params": {
+  "alpha": 0.05,
+  "rho": 12.0,
+  "min_look": 6,
+  "cap": 400,
+  "reps": 120,
+  "seed": 20261126
+ },
+ "top20_pairs_over_budget_share": 0.5368
+}

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<title>When to stop a listening test.</title>
+<link rel="stylesheet" href="/Users/carl/CODELocalProjects/lifeos/design/somach.css">
+<style>
+/* The link preview, 1200 by 630. Tokens only. */
+html, body { width: 1200px; height: 630px; overflow: hidden; }
+.card { position: relative; width: 1200px; height: 630px; padding: 56px 64px; }
+.card .wordmark { font-size: 22px; }
+.card h1 { margin-top: 118px; font-size: 64px; line-height: 1.08; max-width: 9.4em; }
+.card .lede { margin-top: 28px; font-size: 23px; line-height: 1.5; max-width: 21em; }
+.card .meta { position: absolute; left: 64px; bottom: 52px; font-size: 17px; line-height: 24px; }
+.card canvas { position: absolute; right: 56px; top: 44px; width: 544px; height: 544px; }
+</style>
+</head>
+<body>
+<div class="card">
+  <span class="wordmark">enough<i>.</i></span>
+  <h1 class="display-1">When to stop a listening test.</h1>
+  <p class="lede">__RATINGS__ real human ratings of __VOICES__ voices, replayed one listener at a time.</p>
+  <span class="meta">__HOST__</span>
+  <canvas id="fog" width="1088" height="1088" role="img" aria-label="Every pair of voices; bright cells need more ratings than the test collected."></canvas>
+</div>
+<script id="data" type="application/json">__DATA__</script>
+<script>
+__CORE__
+</script>
+<script>
+(function () {
+  const D = JSON.parse(document.getElementById("data").textContent), V = D.voices, S = V.length;
+  const budget = D.summary.ratings_per_voice_median;
+  const bins = [[8, "rgba(207,226,255,.07)"], [32, "rgba(207,226,255,.18)"], [100, "rgba(207,226,255,.36)"], [budget, "rgba(207,226,255,.62)"], [Infinity, "#f2f6ff"]];
+  const c = document.getElementById("fog"), ctx = c.getContext("2d"), cell = Math.floor(c.width / S), pad = Math.floor((c.width - cell * S) / 2);
+  for (let i = 1; i < S; i++) for (let j = 0; j < i; j++) {
+    const n = window.Core.n80(V[i], V[j]);
+    ctx.fillStyle = bins.find((b) => n <= b[0])[1];
+    ctx.fillRect(pad + i * cell, pad + (S - 1 - j) * cell, cell, cell);
+  }
+})();
+</script>
+</body>
+</html>

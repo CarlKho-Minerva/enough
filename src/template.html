@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#07070a">
+<title>When to stop a listening test.</title>
+<meta name="description" content="{{ratings}} real human ratings of {{voices}} voices, replayed to measure how many a listening test needs before the result can be believed.">
+<meta property="og:type" content="article">
+<meta property="og:title" content="When to stop a listening test.">
+<meta property="og:description" content="{{ratings}} real human ratings of {{voices}} voices, replayed one listener at a time.">
+<meta property="og:url" content="{{site}}/">
+<meta property="og:image" content="{{site}}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="When to stop a listening test.">
+<meta name="twitter:description" content="{{ratings}} real human ratings of {{voices}} voices, replayed one listener at a time.">
+<meta name="twitter:image" content="{{site}}/og.png">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/Users/carl/CODELocalProjects/lifeos/design/somach.css">
+<style>
+/* Page-specific layout only. Every color and face is a somach.css token. */
+.intro { padding: clamp(16px, 3vw, 40px) 0 8px; }
+.intro .readouts { margin-bottom: 0; }
+.intro + .section { padding-top: clamp(40px, 5vw, 56px); margin-top: clamp(32px, 4vw, 48px); }
+.intro .lede { margin-top: 20px; }
+.section > .lede { margin-top: 16px; }
+.section > .lede + .lede { margin-top: 12px; }
+.fig { margin-top: 32px; }
+.fig canvas { display: block; width: 100%; touch-action: pan-y; }
+.fig canvas[tabindex] { cursor: pointer; }
+.fig-read { margin-top: 12px; min-height: 36px; max-width: 46em; font: 400 12px/18px var(--mono); letter-spacing: .02em; color: var(--paper-soft); }
+.fig-note { margin-top: 8px; max-width: 46em; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.controls .btn { flex: 0 1 auto; }
+.controls .gap { flex: 0 0 14px; }
+.btn--ghost[aria-pressed="true"] { border-color: var(--paper); }
+.say { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-top: 4px; }
+.say .fig-read { margin-top: 0; flex: 1 1 20em; }
+.split { display: grid; grid-template-columns: minmax(0, auto) minmax(0, 1fr); gap: 32px 48px; align-items: start; margin-top: 32px; }
+.split .fig { margin-top: 0; }
+.split aside > * + * { margin-top: 16px; }
+.key { list-style: none; padding: 0; font: 400 11px/16px var(--mono); letter-spacing: .04em; color: var(--paper-soft); }
+.key li { display: flex; align-items: baseline; gap: 10px; padding: 3px 0; }
+.key i { flex: 0 0 8px; width: 8px; height: 8px; border: 1px solid var(--line-control); }
+.pick { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 24px; margin-top: 28px; }
+.pick .field { min-width: 16rem; }
+.rows { list-style: none; padding: 0; margin-top: 32px; }
+.rows li { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 32em); gap: 6px 40px; padding: 18px 0; border-top: 1px solid var(--hair); }
+.rows li:last-child { border-bottom: 1px solid var(--hair); }
+.rows p { font-size: .82rem; line-height: 1.65; }
+.foot { padding: 32px 0 0; border-top: 1px solid var(--hair); }
+.foot p { max-width: 60em; }
+.foot p + p { margin-top: 8px; }
+.foot a { color: var(--paper-soft); }
+.tbl-wrap { margin-top: 24px; max-width: 40em; }
+.tbl-wrap .meta { margin-bottom: 16px; }
+.tbl-wrap + .lede { margin-top: 32px; }
+@media (max-width: 860px) {
+  .readouts { grid-template-columns: 1fr 1fr; row-gap: 20px; }
+  .split { grid-template-columns: 1fr; }
+  .rows li { grid-template-columns: 1fr; }
+  .controls .gap { display: none; }
+  .controls .btn { flex: 1 1 40%; padding: 0 10px; }
+}
+</style>
+</head>
+<body>
+<main class="page" id="top">
+  <header class="mast">
+    <a class="wordmark" href="#top">enough<i>.</i></a>
+    <span class="meta">Carl Kho · {{date}}</span>
+  </header>
+
+  <section class="intro">
+    <h1 class="display-1">When to stop a listening test.</h1>
+    <p class="lede">A public listening test had {{listeners}} people each score {{voices}} voices from 1 to 5. I replayed all {{ratings}} ratings, one listener at a time, to measure what every human evaluation has to decide: how many ratings a comparison needs before the result can be believed, and what a platform could do to need fewer.</p>
+    <div class="readouts">
+      <div class="readout"><b>{{ratings}}</b><span>Ratings replayed</span></div>
+      <div class="readout"><b>{{n80_median}}</b><span>Per voice settle a typical pair</span></div>
+      <div class="readout"><b>{{top20_n80}}</b><span>Per voice for a pair from the best 20</span></div>
+      <div class="readout"><b>{{peek_pct}}%</b><span>False winners if you peek and stop</span></div>
+    </div>
+  </section>
+
+  <section class="section" id="replay">
+    <h2 class="display-2">One comparison, replayed.</h2>
+    <p class="lede">Pick two voices. Their real ratings arrive one listener at a time. The band around the difference is built to be looked at after every rating. When it clears zero the call is safe and the test can stop.</p>
+    <div class="fig">
+      <canvas id="ruler" tabindex="0" role="group" aria-label="All {{voices}} voices placed by mean score. Left and right arrows move voice A, Shift with the arrows moves voice B."></canvas>
+      <p class="meta fig-note" id="ruler-read">Each square is one voice, placed by its mean score. Drag A or B, or use the arrow keys (Shift moves B).</p>
+    </div>
+    <div class="controls" id="presets">
+      <button class="btn btn--ghost" type="button" data-preset="close" aria-pressed="true">Close call</button>
+      <button class="btn btn--ghost" type="button" data-preset="clear" aria-pressed="false">Clear gap</button>
+      <button class="btn btn--ghost" type="button" data-preset="best" aria-pressed="false">Best two</button>
+      <button class="btn btn--ghost" type="button" data-preset="same" aria-pressed="false">Same voice twice</button>
+      <span class="gap"></span>
+      <button class="btn" type="button" id="replay-btn">Replay</button>
+      <button class="btn btn--ghost" type="button" id="shuffle-btn">Reshuffle</button>
+    </div>
+    <div class="fig">
+      <canvas id="race" role="img" aria-label="Replay of two voices' ratings with the running difference and its band."></canvas>
+    </div>
+    <div class="readouts">
+      <div class="readout"><b class="live" id="r-a">0.00</b><span>Voice A, mean so far</span></div>
+      <div class="readout"><b class="live" id="r-b">0.00</b><span>Voice B, mean so far</span></div>
+      <div class="readout"><b class="live" id="r-d">0.00</b><span id="r-d-label">A minus B</span></div>
+      <div class="readout"><b class="live" id="r-n">0</b><span>Ratings each</span></div>
+    </div>
+    <div class="say">
+      <span class="st running" id="race-st">Listening</span>
+      <p class="fig-read" id="race-say" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section class="section" id="pairs">
+    <h2 class="display-2">Every pair at once.</h2>
+    <p class="lede">{{voices}} voices make {{pairs}} pairs. Each cell is one pair, and its brightness is how many ratings per voice an ordinary test needs for an 80% chance of telling the two apart. Half the pairs need {{n80_median}} or fewer. {{over_budget_pct}}% need more than the {{budget}} the test collected.</p>
+    <div class="split">
+      <div class="fig">
+        <canvas id="fog" role="img" aria-label="Triangle of all voice pairs ordered by mean score. Bright cells along the diagonal are pairs that need more ratings than the test collected."></canvas>
+      </div>
+      <aside>
+        <ul class="key" id="fog-key" aria-label="Ratings per voice needed"></ul>
+        <p class="lede">A typical voice cannot be told from {{unres_median}} of the other {{voices_minus_1}}, even with every rating. The band is widest in the middle of the scale, where listeners disagree most: one rating spreads by {{sd_mid}} points there, against {{sd_top20}} among the best 20.</p>
+        <p class="lede">It does not close at the top either. {{top20_over_pct}}% of the pairs among the best 20 voices stay unresolved.</p>
+        <p class="fig-read" id="fog-read">Hover a cell to read the pair. Click it to replay that pair above.</p>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="budget-section">
+    <h2 class="display-2">Stopping early, measured.</h2>
+    <p class="lede">I ran every pair {{reps}} times under two designs, drawing each voice's ratings from its real ones. A fixed budget rates every voice the same number of times and tests once at the end. Stop when sure ends a comparison the moment the band clears zero.</p>
+    <div class="pick">
+      <div>
+        <label class="label" for="band">Which pairs</label>
+        <select class="field" id="band">
+          <option value="all">All {{pairs}} pairs</option>
+          <option value="under_1">Gap under 1 point ({{pairs_under_1}})</option>
+          <option value="under_05">Gap under 0.5 ({{pairs_under_05}})</option>
+          <option value="under_025">Gap under 0.25 ({{pairs_under_025}})</option>
+        </select>
+      </div>
+    </div>
+    <div class="fig">
+      <canvas id="budget" role="img" aria-label="Share of pairs called correctly against ratings spent per voice, for a fixed budget and for stopping when sure."></canvas>
+      <p class="fig-read" id="budget-read"></p>
+    </div>
+    <div class="tbl-wrap">
+      <p class="meta" id="budget-cap">Pairs called correctly when each voice is allowed this many ratings, and what stop when sure spent on average.</p>
+      <table class="tbl" id="budget-tbl" aria-describedby="budget-cap">
+        <thead><tr><th class="num">Allowed</th><th class="num">Fixed</th><th class="num">Stop when sure</th><th class="num">Spent</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="lede">The saving is real on a mixed set of comparisons and it disappears on close ones, where the rule pays for the right to look. That right is the point. I raced every voice against itself {{null_tests}} times. A test that is checked after every rating and stopped at the first p under 0.05 named a winner {{peek_pct}}% of the time. The rule did {{rule_pct}}% of the time.</p>
+  </section>
+
+  <section class="section" id="listeners">
+    <h2 class="display-2">The listeners.</h2>
+    <p class="lede">Each square is one listener, compared with the other seven people who scored the same clips. Left to right is how lenient they are. Bottom to top is how closely their scores follow everyone else's.</p>
+    <div class="fig">
+      <canvas id="crowd" role="img" aria-label="{{listeners}} listeners by leniency and agreement with the other listeners."></canvas>
+      <p class="fig-read" id="crowd-read">Hover a square to read one listener.</p>
+    </div>
+    <p class="lede">The strictest listener scores {{lean_min_abs}} points below the people around them and the most lenient {{lean_max}} above. {{lean_over_half}} of the {{listeners}} sit more than half a point from the crowd. Subtracting each listener's leniency, learned on half their ratings and checked on the other half, cuts the spread of one rating from {{sd_raw}} to {{sd_cor}}. That is {{lean_gain_pct}}% of the budget back for one subtraction. {{chance_listeners}} listeners agree with the others no better than a random scorer would.</p>
+    <p class="lede">There is a stronger version of the same idea. Every listener here scored every voice, so a comparison can use the two scores that came from the same person. A typical pair then needs {{n80_paired}} listeners where it needed {{n80_median}} ratings per voice, which is {{paired_gain_pct}}% fewer.</p>
+  </section>
+
+  <section class="section" id="build">
+    <h2 class="display-2">What I would build from this.</h2>
+    <ul class="rows">
+      <li><h3 class="title">A result that is safe to watch</h3><p>Show the band, never a bare p value. People check a live evaluation after every batch, so the statistics should assume they do.</p></li>
+      <li><h3 class="title">A budget that moves</h3><p>End the clear comparisons early and send those listeners to the close ones. On this data that settles the same pairs for {{fair_cost}} ratings per voice against {{fair_fixed}}.</p></li>
+      <li><h3 class="title">A model of each listener</h3><p>Have the same people score both voices in a comparison and work from their differences, or estimate leniency per person and subtract it. Flag anyone whose scores stop following the crowd while the test is still running, not after it.</p></li>
+      <li><h3 class="title">A different test near the top</h3><p>A 1 to 5 scale cannot separate the best voices at any sane budget. When a pair lands in the bright band, the platform should switch it to a side by side preference test.</p></li>
+    </ul>
+  </section>
+
+  <section class="section" id="limits">
+    <h2 class="display-2">Limits.</h2>
+    <ul class="rows">
+      <li><h3 class="title">Old voices, one test</h3><p>These are voices from 2008 to 2020 and a single listening test of English speech. Current voices sit closer together near the top, which makes the last row above matter more.</p></li>
+      <li><h3 class="title">No side by side data</h3><p>The dataset has no preference comparisons, so I cannot show how much that test would save. It is the experiment I would run next.</p></li>
+      <li><h3 class="title">An untuned rule</h3><p>The stopping rule is one standard choice, a normal mixture boundary at 5%. A boundary tuned for long tests would lose less on close pairs.</p></li>
+      <li><h3 class="title">Random order</h3><p>The replay draws ratings in random order. A real test hands out clips in batches, and listeners tire.</p></li>
+    </ul>
+  </section>
+
+  <footer class="foot">
+    <p class="meta">Data: BVCC, the VoiceMOS Challenge 2022 main track. The voices are text to speech systems, voice conversion systems and a few real recordings (Cooper and Yamagishi 2021; Huang, Cooper, Tsao, Wang, Toda and Yamagishi 2022), <a href="https://zenodo.org/records/6572573">zenodo.org/records/6572573</a>. Listening test results are BSD 3-Clause, copyright 2022 Yamagishi Laboratory, National Institute of Informatics. No audio is used here.</p>
+    <p class="meta">Every number on this page is computed by one script from the raw ratings. Code and method: <a href="{{repo}}">{{repo_short}}</a>.</p>
+    <p class="meta">Built by Carl Kho in San Francisco, after reading a post about building evaluation tools for speech. <a href="https://carlkho.com">carlkho.com</a></p>
+  </footer>
+</main>
+
+<noscript><p class="empty err" style="padding: 16px var(--gutter)">The figures on this page are drawn by a script, and scripts are off. The numbers in the text are still correct.</p></noscript>
+<script id="data" type="application/json">{{data_json}}</script>
+<script>
+{{core_js}}
+</script>
+<script>
+{{app_js}}
+</script>
+</body>
+</html>
